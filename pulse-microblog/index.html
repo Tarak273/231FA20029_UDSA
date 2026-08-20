@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Pulse - A modern micro-blogging application"
+    >
+
+    <title>Pulse | Micro Blogging</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN SCREEN
+===================================================== -->
+
+<section
+    class="login-screen"
+    id="loginScreen"
+>
+
+    <div class="login-visual">
+
+        <div class="visual-glow glow-one"></div>
+        <div class="visual-glow glow-two"></div>
+
+        <div class="visual-content">
+
+            <div class="logo large">
+
+                <div class="logo-mark">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <span>Pulse</span>
+
+            </div>
+
+            <h1>
+                Your thoughts.
+                <span>Your people.</span>
+                Your pulse.
+            </h1>
+
+            <p>
+                Share ideas, follow interesting people,
+                and discover what is happening around you.
+            </p>
+
+            <div class="visual-stat-row">
+
+                <div>
+                    <strong>140</strong>
+                    <span>characters</span>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <span>ideas</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>connection</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="login-panel">
+
+        <div class="login-box">
+
+            <p class="eyebrow">
+                WELCOME TO PULSE
+            </p>
+
+            <h2>
+                Join the
+                conversation.
+            </h2>
+
+            <p class="login-text">
+                Enter a username to start sharing
+                your thoughts.
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label for="loginUsername">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="loginUsername"
+                            placeholder="e.g. tarak"
+                            maxlength="20"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button full"
+                    type="submit"
+                >
+
+                    Enter Pulse
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <p class="demo-note">
+                Demo application · No password required
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+
+<div
+    class="app"
+    id="app"
+>
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="logo">
+
+                <div class="logo-mark">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <span>Pulse</span>
+
+            </div>
+
+
+            <nav>
+
+                <button
+                    class="nav-button active"
+                    data-page="home"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Home</span>
+
+                </button>
+
+
+                <button
+                    class="nav-button"
+                    data-page="explore"
+                >
+
+                    <i class="fa-solid fa-compass"></i>
+
+                    <span>Explore</span>
+
+                </button>
+
+
+                <button
+                    class="nav-button"
+                    data-page="following"
+                >
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                    <span>Following</span>
+
+                </button>
+
+
+                <button
+                    class="nav-button"
+                    data-page="profile"
+                >
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>Profile</span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div
+                class="sidebar-user"
+                id="sidebarUser"
+            >
+
+                <div
+                    class="avatar"
+                    id="sidebarAvatar"
+                >
+                    U
+                </div>
+
+                <div>
+
+                    <strong id="sidebarUsername">
+                        User
+                    </strong>
+
+                    <span>
+                        @<span id="sidebarHandle">
+                            user
+                        </span>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================= -->
+
+    <main class="main">
+
+        <!-- MOBILE HEADER -->
+
+        <header class="mobile-header">
+
+            <div class="logo">
+
+                <div class="logo-mark">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <span>Pulse</span>
+
+            </div>
+
+            <button
+                id="mobileProfileButton"
+                class="icon-button"
+            >
+
+                <i class="fa-regular fa-user"></i>
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =================================================
+             HOME
+        ================================================= -->
+
+        <section
+            class="page active"
+            id="homePage"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p
+                        class="eyebrow"
+                        id="todayLabel"
+                    >
+                        TODAY
+                    </p>
+
+                    <h1 id="greeting">
+                        Welcome!
+                    </h1>
+
+                    <p>
+                        Here's what's happening on your Pulse.
+                    </p>
+
+                </div>
+
+                <div class="online-status">
+
+                    <span></span>
+
+                    Live
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPOSER -->
+
+            <div class="composer card">
+
+                <div class="composer-top">
+
+                    <div
+                        class="avatar"
+                        id="composerAvatar"
+                    >
+                        U
+                    </div>
+
+                    <textarea
+                        id="postInput"
+                        maxlength="140"
+                        placeholder="What's happening?"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="composer-bottom">
+
+                    <div class="composer-tools">
+
+                        <button
+                            type="button"
+                            title="Add image"
+                            id="imageButton"
+                        >
+                            <i class="fa-regular fa-image"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            title="Add emoji"
+                            id="emojiButton"
+                        >
+                            <i class="fa-regular fa-face-smile"></i>
+                        </button>
+
+                        <span
+                            class="character-count"
+                            id="characterCount"
+                        >
+                            0/140
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        id="postButton"
+                    >
+
+                        Post
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FEED CONTROLS -->
+
+            <div class="feed-controls">
+
+                <div class="feed-tabs">
+
+                    <button
+                        class="feed-tab active"
+                        data-feed="for-you"
+                    >
+                        For You
+                    </button>
+
+                    <button
+                        class="feed-tab"
+                        data-feed="following"
+                    >
+                        Following
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="refresh-button"
+                    id="refreshButton"
+                    title="Refresh feed"
+                >
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FEED -->
+
+            <div
+                class="feed"
+                id="feed"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXPLORE
+        ================================================= -->
+
+        <section
+            class="page"
+            id="explorePage"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        DISCOVER
+                    </p>
+
+                    <h1>
+                        Explore
+                    </h1>
+
+                    <p>
+                        Find people and conversations worth following.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="explore-search card">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="exploreSearch"
+                    placeholder="Search people or posts..."
+                >
+
+            </div>
+
+
+            <div class="explore-grid">
+
+                <div>
+
+                    <div class="section-heading">
+
+                        <h2>
+                            Trending conversations
+                        </h2>
+
+                        <span>
+                            Live
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="trending-list"
+                        id="trendingList"
+                    ></div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="section-heading">
+
+                        <h2>
+                            People to follow
+                        </h2>
+
+                    </div>
+
+                    <div
+                        class="people-list"
+                        id="peopleList"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOLLOWING
+        ================================================= -->
+
+        <section
+            class="page"
+            id="followingPage"
+        >
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR NETWORK
+                    </p>
+
+                    <h1>
+                        Following
+                    </h1>
+
+                    <p>
+                        Posts from people you follow.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="feed"
+                id="followingFeed"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================= -->
+
+        <section
+            class="page"
+            id="profilePage"
+        >
+
+            <div class="profile-cover"></div>
+
+
+            <div class="profile-card card">
+
+                <div class="profile-main">
+
+                    <div
+                        class="profile-avatar avatar"
+                        id="profileAvatar"
+                    >
+                        U
+                    </div>
+
+                    <div>
+
+                        <h1 id="profileName">
+                            User
+                        </h1>
+
+                        <p id="profileHandle">
+                            @user
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="profile-bio">
+                    Building ideas, sharing thoughts,
+                    and staying curious.
+                </p>
+
+
+                <div class="profile-stats">
+
+                    <div>
+
+                        <strong id="postCount">
+                            0
+                        </strong>
+
+                        <span>
+                            Posts
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong id="followingCount">
+                            0
+                        </strong>
+
+                        <span>
+                            Following
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong id="followersCount">
+                            0
+                        </strong>
+
+                        <span>
+                            Followers
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading profile-post-heading">
+
+                <h2>
+                    Your posts
+                </h2>
+
+            </div>
+
+
+            <div
+                class="feed"
+                id="profileFeed"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =================================================
+         RIGHT PANEL
+    ================================================= -->
+
+    <aside class="right-panel">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="globalSearch"
+                placeholder="Search Pulse"
+            >
+
+            <kbd>⌘ K</kbd>
+
+        </div>
+
+
+        <div class="right-card card">
+
+            <div class="section-heading">
+
+                <h2>
+                    Trending
+                </h2>
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+            </div>
+
+
+            <div id="sideTrending"></div>
+
+        </div>
+
+
+        <div class="right-card card">
+
+            <div class="section-heading">
+
+                <h2>
+                    Who to follow
+                </h2>
+
+            </div>
+
+
+            <div id="sidePeople"></div>
+
+        </div>
+
+
+        <p class="footer-note">
+            Pulse · Connect through ideas.
+        </p>
+
+    </aside>
+
+</div>
+
+
+
+<!-- =====================================================
+     MOBILE NAVIGATION
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <button
+        class="active"
+        data-page="home"
+    >
+
+        <i class="fa-solid fa-house"></i>
+
+    </button>
+
+
+    <button data-page="explore">
+
+        <i class="fa-solid fa-compass"></i>
+
+    </button>
+
+
+    <button data-page="following">
+
+        <i class="fa-solid fa-user-group"></i>
+
+    </button>
+
+
+    <button data-page="profile">
+
+        <i class="fa-regular fa-user"></i>
+
+    </button>
+
+</nav>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
